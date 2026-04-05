@@ -8,7 +8,7 @@ export default function Backed({amount,modal}){
         height: "60px",        
         width: "60px",
         borderRadius: "50%",    
-        backgroundColor: "white",
+        backgroundColor:'transparent',
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -27,7 +27,7 @@ export default function Backed({amount,modal}){
             bottom: "40px",         
             right: "0px"
         }}>
-            {amount }
+            {amount}
         </div> : ""}
         <img src={cartIcon} style={{
             width:"90%",

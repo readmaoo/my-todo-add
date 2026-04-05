@@ -1,21 +1,22 @@
-export default function ProductCard({title,price,image,onBuy}){
+export default function ProductCard({title,price,image,onBuy,theme}){
     return(
-        <div className="Card"
+        <div className={theme === 'dark'? "darkCard" : 'lightCard'}
         style={{
+            backgroundColor:'var(--bg)',
             width:"250px",
-            border: "1px solid #e1dede",
-            boxShadow:'0 4px 8px rgba(0,0,0,0.1)'
+            border: "var(--border)",
+            boxShadow:'var(--box-shadow)'
             
            
         }}>
             <img src= {image} style={{
-                borderRadius:"10%",
-                width:"90%",
+                width:"100%",
                 height:"200px",
-                objectFit: "contain"
+                objectFit: "contain",
+                backgroundColor:'var(--bg)',
             }}/>
             <h3 style={{
-                color:"#080154",
+                color:'var(--clr)',
                 display:"flex",
                 justifyContent:"flex-start",
                 padding:"8px"
@@ -29,15 +30,15 @@ export default function ProductCard({title,price,image,onBuy}){
             <p style={{
                 fontSize:"18px",
                 fontWeight:'bold',
-                color:"red",
+                color:'var(--prc)',
                 display:"flex",
                 justifyContent:"flex-start",
                 padding:"8px"
             }}>{price}</p>
             <button onClick ={onBuy} style={{
                     backgroundColor: 'transparent',
-                    border: '1px solid #ff4d6d',
-                    color: '#ff4d6d',
+                    border: 'var(--btnc)',
+                    color: 'var(--btnT)',
                     margin: '10px',
                     padding: "8px 20px",
                     borderRadius: '4px',

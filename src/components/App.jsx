@@ -1,10 +1,14 @@
+import './App.css';
 import {data} from "../data.js"
 import ProductCard from './ProductCard.jsx'
 import Backed from "./Backed.jsx"
 import { useState } from 'react';
 import Modal from "./Modal.jsx";
+import Logo from '../assets/Logo.png'
+
 
 export default function App() {
+    const[theme,setTheme] = useState('light')
     const[active,setActive] = useState(false)
     function modalIsActive(){
         setActive(!active)
@@ -25,19 +29,69 @@ export default function App() {
         const Quantity = stuff.reduce((sum, item) => sum + item.quantity, 0);
     return(
         <div>
-            <div className = "Header" style={{
-                backgroundColor:'black',
+            <div className = "Header" style={{ 
+                backgroundColor:'#2d2d2d',
                 height:'70px',
                 display:'flex',
                 alignItems:"center",
-                justifyContent:'center',
+
             }}>
-                <h1 style = {{
-                    color:"grey"
-                }}>Welcome to the my store</h1>
+                <img src={Logo} alt="Logo" style={{
+                    padding:"18px",
+                    width: "170px",
+                    height:"70px"
+                }}/>
+                <button onClick={()=> setTheme('dark')} style={{
+                    width: "130px",
+                    height:"70px",
+                    border:"1px solid #454545",
+                    backgroundColor: theme == 'dark' ? '#454545' : '#2d2d2d'
+
+                }}>
+                    <span style={{
+                        color:"#e0dede",
+                        fontFamily: '"Montserrat", sans-serif',
+                        fontWeight: '600',
+                        letterSpacing: '1.3px',
+                        fontSize:"20px",
+                        }}>Dark</span>
+                </button>
+                  <button onClick={()=> setTheme('light')} style={{
+                    width: "130px",
+                    height:"70px",
+                    border:"1px solid #454545",
+                    backgroundColor: theme == 'light' ? '#454545' : '#2d2d2d'
+
+                }}>
+                    <span style={{
+                        color:"#e0dede",
+                        fontFamily: '"Montserrat", sans-serif',
+                        fontWeight: '600',
+                        letterSpacing: '1.3px',
+                        fontSize:"20px",
+                        }}>Light</span>
+                </button>
+                <div style={{ flexGrow: 1, margin: '0 40px', position: 'relative' }}>
+                <input 
+                    type="text" 
+                    placeholder="Search some stuff...?"  
+                    style={{
+                        width: '100%',
+                        padding: '10px 20px',
+                        borderRadius: '20px', 
+                        border: 'none',
+                        fontSize: '14px',
+                        outline: 'none',
+                        backgroundColor:"#454545"
+                    }}
+                />
+                </div>
             </div>
-            <div className="mainBody"
-            style={{
+
+
+            <div className={theme==='dark'? 'dark':'light'}
+            style={{ 
+                backgroundColor:'var(--bg)',
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 300px)", 
                 gap: "20px",
@@ -51,11 +105,12 @@ export default function App() {
                 title = {d.title}
                 price = {d.price}
                 image={d.image}
-
+                theme = {theme}
                 />)}
                 <Backed
                  amount = {Quantity}
-                 modal = {modalIsActive}/> 
+                 modal = {modalIsActive}
+                 /> 
                 <Modal value = {active}
                 value2 = {stuff} 
                 setActive={setActive}

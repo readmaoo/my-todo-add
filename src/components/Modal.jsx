@@ -27,7 +27,7 @@ export default function Modal({ value,value2,setActive }) {
             alignItems: "center",
             zIndex: 2000,
         }}>
-            <div style={{
+            <div style= {{
                 width: "400px",
                 height: "80vh",
                 backgroundColor: "white",

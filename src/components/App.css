@@ -1,0 +1,30 @@
+.dark {
+    --bg: #1a1a1a;
+    --clr: white;
+}
+
+.light {
+    --bg: #ffffff; 
+    --clr: #2d2d2d;
+}
+.darkCard{
+    --border: 1px solid #2d2d2d;
+    --box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 20px rgba(0, 0, 0, 0.4);
+    --bg:#2d2d2d;
+    --clr:#e0e0e0;
+    --prc:#e3ff73;
+    --btnc: 1px solid white;
+    --btnT:white;
+}
+.lightCard{
+    --box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    --border: 1px solid #e1dede;
+    --bg:white;
+    --clr:#080154;
+    --prc:red;
+    --btnc: 1px solid #ff4d6d;
+    --btnT:#ff4d6d;
+}
+.dark, .light, .darkCard, .lightCard {
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
