@@ -10,6 +10,11 @@ import Logo from '../assets/Logo.png'
 export default function App() {
     const[theme,setTheme] = useState('light')
     const[active,setActive] = useState(false)
+    const[inputValue,setInputValue] = useState('')
+    const filteredData = data.filter((product)=>product.title.toLowerCase().includes(inputValue))
+    function printCardsByRequest(e){
+        setInputValue(e.target.value)
+    }
     function modalIsActive(){
         setActive(!active)
     }
@@ -72,7 +77,7 @@ export default function App() {
                         }}>Light</span>
                 </button>
                 <div style={{ flexGrow: 1, margin: '0 40px', position: 'relative' }}>
-                <input 
+                <input onChange={printCardsByRequest}
                     type="text" 
                     placeholder="Search some stuff...?"  
                     style={{
@@ -99,7 +104,7 @@ export default function App() {
                 padding: "40px 0"                       
                 }}
             >
-                {data.map(d => <ProductCard 
+                {filteredData.map(d => <ProductCard 
                 onBuy ={()=>Increase(d)}
                 key = {d.id}
                 title = {d.title}
